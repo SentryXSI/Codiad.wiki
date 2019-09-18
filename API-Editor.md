@@ -17,13 +17,13 @@ Manage the lifecycle of Editor instances
 ### Methods:
 
 
--  **[getSettings](https://github.com/Codiad/Codiad/blob/master/components/editor/init.js#L53)**
+-  **[getSettings](https://github.com/SentryXSI/Codiad/blob/master/components/editor/init.js#L438)**
 
 
    Retrieve editor settings from localStorage
 
 
--  **[addInstance](https://github.com/Codiad/Codiad/blob/master/components/editor/init.js#L86)**
+-  **[addInstance](https://github.com/SentryXSI/Codiad/blob/master/components/editor/init.js#L505)**
 
 
    Create a new editor instance attached to given session
