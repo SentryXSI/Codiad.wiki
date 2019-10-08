@@ -46,15 +46,18 @@ change the username to your user account name :
     sudo chmod 2775 codiad
 
     sudo git clone https://github.com/SentryXSI/Codiad /var/www/html/codiad  
-    sudo touch /var/www/html/config.php  
 
-You could reset the permissions back to apache, or the server you use :  
+You can either copy the config.example.php file to config.php 
+or create a new file :
+
+    sudo touch /var/www/html/codiad/config.php  
+
+You could also reset the permissions back to apache, or the server you use :  
 
     sudo chown -R apache:apache /var/www/html/codiad
 
-
 I use ninja:apache as owner:group permissions, instead of apache:apache  
-because it allows me to edit files remotely through winscp etc. 
+because having my own account as owner allows me to edit files remotely using WinSCP, FileZilla etc
 
 
 ### SELinux Policy
@@ -75,6 +78,15 @@ Update the SELinux security contexts for files and directories :
 
     sudo semanage fcontext -a -t httpd_sys_rw_content_t '/var/www/html/codiad/config.php'  
     sudo restorecon -rv '/var/www/html/codiad/workspace'  
+
+
+### chcon
+
+ref : https://docs.fedoraproject.org/en-US/Fedora/25/html/SELinux_Users_and_Administrators_Guide/sect-Security-Enhanced_Linux-Working_with_SELinux-SELinux_Contexts_Labeling_Files.html
+
+    "The chcon command changes the SELinux context for files. 
+    However, changes made with the chcon command do not survive a file system relabel, 
+    or the execution of the restorecon command."
 
 
 ### View Security Contexts
