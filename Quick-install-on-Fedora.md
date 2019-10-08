@@ -62,7 +62,7 @@ because having my own account as owner allows me to edit files remotely using Wi
 
 ### SELinux Policy
 
-Update the SELinux security contexts for files and directories :
+Update the SELinux security contexts for files and directories :  
 
     sudo semanage fcontext -a -t httpd_sys_rw_content_t '/var/www/html/codiad/data(/.*)?'  
     sudo restorecon -rv '/var/www/html/codiad/data'  
@@ -80,13 +80,20 @@ Update the SELinux security contexts for files and directories :
     sudo restorecon -rv '/var/www/html/codiad/workspace'  
 
 
-### chcon
+restorecon - set file security contexts :  
 
-ref : https://docs.fedoraproject.org/en-US/Fedora/25/html/SELinux_Users_and_Administrators_Guide/sect-Security-Enhanced_Linux-Working_with_SELinux-SELinux_Contexts_Labeling_Files.html
+https://fedoraproject.org/wiki/Security_context    
+https://fedoraproject.org/wiki/SELinux/restorecon  
+
+#### chcon
+
+Previous install guides advised to use chcon, which is only temporary.  
 
     "The chcon command changes the SELinux context for files. 
     However, changes made with the chcon command do not survive a file system relabel, 
     or the execution of the restorecon command."
+
+ref : https://docs.fedoraproject.org/en-US/Fedora/25/html/SELinux_Users_and_Administrators_Guide/sect-Security-Enhanced_Linux-Working_with_SELinux-SELinux_Contexts_Labeling_Files.html
 
 
 ### View Security Contexts
